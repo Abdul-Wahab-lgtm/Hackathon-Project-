@@ -1,3 +1,8 @@
+🎓 Atlasia Waydesk
+One desk for your whole semester.
+
+Defaulter removal · Student & teacher desks · 3D campus navigator · Gmail quiz auto-reply · Ask AI
+
 ✨ What is Atlasia Waydesk?
 
 Atlasia Waydesk is a campus desk for university students and teachers. Sign in with your @nu.edu.pk email, pick your role, and everything you need for the semester opens in one place. The whole portal is a single HTML file: no framework, no build step, no database.
