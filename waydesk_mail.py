@@ -15,7 +15,18 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 PORT = 8000
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = os.path.join(HERE, "Atlasia_Waydesk_offline.html")
+def find_page():
+    """Use index.html if present, else the old name, else any .html file next to this script."""
+    for n in ("index.html", "Atlasia_Waydesk_offline.html"):
+        if os.path.exists(os.path.join(HERE, n)):
+            return os.path.join(HERE, n)
+    for n in sorted(os.listdir(HERE)):
+        if n.lower().endswith(".html"):
+            return os.path.join(HERE, n)
+    return os.path.join(HERE, "index.html")
+
+
+PAGE = find_page()
 STATE = os.path.join(HERE, "waydesk_mail_state.json")
 MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
 POLL_SECONDS = 60
@@ -262,11 +273,11 @@ class H(BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.send(403, {"error": "forbidden"})
         p = self.path.split("?")[0]
-        if p in ("/", "/index.html", "/Atlasia_Waydesk_offline.html"):
+        if p in ("/", "/index.html", "/" + os.path.basename(PAGE)):
             try:
                 return self.send(200, open(PAGE, "rb").read(), "text/html; charset=utf-8")
             except Exception:
-                return self.send(404, {"error": "Put Atlasia_Waydesk_offline.html in the same folder as waydesk_mail.py."})
+                return self.send(404, {"error": "Put the portal HTML file (index.html) in the same folder as waydesk_mail.py."})
         if p == "/api/gmail/status":
             return self.send(200, bot.status())
         self.send(404, {"error": "not found"})
